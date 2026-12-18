@@ -1,0 +1,41 @@
+/* Daybreak Blue. Opt in with class="studio". Component classes use the st- prefix. */
+.studio {
+  --st-canvas:#f6f8fc; --st-surface:#fff; --st-ink:#152b49; --st-secondary:#495f7a;
+  --st-signature:#3b5778; --st-study:#415b79; --st-action:#245caf;
+  --st-hover:#1c4e99; --st-pressed:#173f7b; --st-focus:#1759ba;
+  --st-selected:#eaf2fe; --st-track:#eff3f9; --st-rule:#dbe4ef;
+  --st-card-edge:#dfe6f0; --st-shell-edge:#dae2ee; --st-field-edge:#74849a;
+  --st-disabled-bg:#e8edf4; --st-disabled-ink:#54657a;
+  --st-success:#245a47; --st-success-bg:#edf5f1; --st-warn:#794900; --st-warn-bg:#fff3db;
+  --st-danger:#922d37; --st-danger-bg:#fff0f1;
+  --st-hero-base:#e3effe;
+  --st-hero-image:
+    radial-gradient(ellipse 72% 250% at 115% 134%,transparent 59%,#ffffff75 59.3%,transparent 61%),
+    radial-gradient(ellipse 64% 231% at 118% 143%,transparent 67%,#e9f4ffac 67.4%,transparent 77%),
+    radial-gradient(ellipse 76% 270% at 120% 150%,#abc9f1 63%,#c9dff9 74%,#e5effe 80%,transparent 81%),
+    linear-gradient(110deg,#f1f5fd,#dceafc 61%,#bad5f6);
+  --st-ui:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --st-serif:Georgia,"Times New Roman",serif;
+  --st-radius-field:10px; --st-radius-card:20px; --st-radius-hero:23px; --st-radius-shell:26px;
+  --st-fast:120ms; --st-enter:180ms; --st-ease:cubic-bezier(.2,.75,.25,1);
+  color:var(--st-ink);font-family:var(--st-ui);
+}
+.st-wordmark{display:inline-flex;flex-direction:column;align-items:flex-start;color:var(--st-ink);text-decoration:none;line-height:1;white-space:nowrap}
+.st-wordmark .st-phase{font:600 10px/1.1 "Avenir Next",var(--st-ui);letter-spacing:.19em;margin:0 0 4px 2px;color:var(--st-signature)}
+.st-wordmark .st-studio{font:italic 400 42px/.99 var(--st-serif);letter-spacing:.018em}
+.st-study{font:650 12px/1.4 var(--st-ui);color:var(--st-study);letter-spacing:.065em;white-space:nowrap}
+.st-hero{background:var(--st-hero-image) var(--st-hero-base);border-radius:var(--st-radius-hero)}
+.st-card{background:var(--st-surface);border:1px solid var(--st-card-edge);border-radius:var(--st-radius-card);padding:21px 24px}
+.st-button{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 19px;border-radius:24px;border:1px solid transparent;font:600 14px/1.4 var(--st-ui);cursor:pointer;text-decoration:none;transition:background-color var(--st-fast) var(--st-ease)}
+.st-primary{background:var(--st-action);color:white}.st-secondary{background:white;border-color:var(--st-field-edge);color:var(--st-action)}
+@media(hover:hover){.st-primary:hover{background:var(--st-hover)}.st-secondary:hover{background:var(--st-selected)}}
+.st-primary:active{background:var(--st-pressed)}.st-secondary:active{background:var(--st-track)}
+.st-button:disabled,.st-button[aria-disabled=true]{background:var(--st-disabled-bg);color:var(--st-disabled-ink);border-color:transparent;cursor:default}
+.studio :focus-visible{outline:3px solid var(--st-focus);outline-offset:3px}
+.st-field{box-sizing:border-box;display:block;width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--st-field-edge);border-radius:var(--st-radius-field);background:white;color:var(--st-ink);font:400 16px/1.5 var(--st-ui)}
+.st-field[aria-invalid=true]{border-color:var(--st-danger)}.st-error{color:var(--st-danger)}
+.st-tag{display:inline-flex;align-items:center;gap:5px;border-radius:7px;padding:3px 8px;font:600 12px/1.5 var(--st-ui);color:var(--st-secondary);background:var(--st-track)}
+.st-tag[data-tone=review]{background:var(--st-selected);color:var(--st-action)}.st-tag[data-tone=accepted]{background:var(--st-success-bg);color:var(--st-success)}.st-tag[data-tone=attention]{background:var(--st-warn-bg);color:var(--st-warn)}.st-tag[data-tone=error]{background:var(--st-danger-bg);color:var(--st-danger)}
+@media(max-width:720px){.st-wordmark .st-phase{font-size:9px}.st-wordmark .st-studio{font-size:34px}.st-card{padding:17px 19px}}
+@media(prefers-reduced-motion:reduce){.st-button{transition:none}}
+@media(forced-colors:active){.st-button,.st-field,.st-tag{border:1px solid ButtonText}.studio :focus-visible{outline-color:Highlight}.st-hero{background:Canvas}}

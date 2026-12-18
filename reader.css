@@ -1,0 +1,227 @@
+/* Shared library shell and reading surfaces */
+@media screen {
+#phase-library-hifi {
+  --pe-base:#fafbf9; --pe-surface:#fff; --pe-ink:#192d35; --pe-blue:#244d77;
+  --pe-cobalt:#244d77; --pe-muted:#526369; --pe-line:#d7dfdf;
+  --display-font:system-ui,sans-serif; --text-font:system-ui,sans-serif;
+  font-family:var(--text-font);
+}
+#phase-library-hifi :is(h1,h2,h3,.pe-door strong) {font-family:var(--display-font)}
+#phase-library-hifi .pe-header {display:flex;align-items:center;justify-content:space-between;padding-block:.6rem;gap:.7rem}
+#phase-library-hifi .pe-nav {display:flex;gap:clamp(.7rem,3vw,2rem);padding:0}
+#phase-library-hifi .pe-brand strong {background:none;color:var(--pe-blue);padding:0;letter-spacing:.05em}
+#phase-library-hifi .pe-main {padding-block:clamp(1.25rem,3vw,2.5rem)}
+#phase-library-hifi .pe-header a {min-height:40px;align-content:center}
+#phase-library-hifi #scope-overview .pe-hero {
+  border-radius:0;background:transparent;overflow:visible;align-items:center;
+  grid-template-areas:"intro photo" "search search";
+  column-gap:clamp(1rem,5vw,3.5rem);row-gap:1.5rem;
+}
+#phase-library-hifi .pe-hero-content {grid-area:intro;padding:0}
+#phase-library-hifi .pe-hero-content p {margin-bottom:0;max-width:44ch}
+#phase-library-hifi .pe-hero-photo {grid-area:photo;border-radius:12px;overflow:hidden;min-height:clamp(180px,22vw,260px)}
+#phase-library-hifi #pe-home-search {grid-area:search;margin:0 0 1.8rem;border-color:#a9bac2}
+#phase-library-hifi .home-routes {background:none;display:block;padding:0;margin:0;border:0}
+#phase-library-hifi .home-routes a {display:grid;gap:.2rem;border-top:1px solid var(--pe-line);padding:1rem 0;color:var(--pe-blue);text-decoration:none}
+#phase-library-hifi .home-routes strong {font-size:1.25rem}
+#phase-library-hifi .home-routes span {color:var(--pe-muted)}
+#phase-library-hifi .home-routes a:hover strong {text-decoration:underline}
+#phase-library-hifi #care-outcomes .pe-home-outcomes {margin-top:1rem}
+#phase-library-hifi .pe-main > :is(#resources,#compare,#huddle-guides,#coach,.pe-clinic-detail) {max-width:61rem;margin-inline:auto}
+#phase-library-hifi .pe-evidence-layout {display:block}
+#phase-library-hifi .pe-filter {grid-template-columns:minmax(0,1fr) minmax(10rem,.45fr);align-items:center;gap:.4rem 1rem}
+#phase-library-hifi .pe-filter label {grid-row:1;margin:0}
+#phase-library-hifi .pe-filter input,#phase-library-hifi .pe-filter select {width:100%;grid-row:2}
+#phase-library-hifi .pe-filter>a {grid-column:1/-1;margin:0}
+#phase-library-hifi #pe-catalog-status {margin:1rem 0 .4rem;color:var(--pe-muted);font-size:.9rem}
+#phase-library-hifi .pe-catalog .catalog-label {font-size:.95rem;color:var(--pe-muted);margin:0 0 1rem}
+#phase-library-hifi .pe-catalog .catalog-best {padding:1.3rem 0 1.6rem}
+#phase-library-hifi .pe-catalog .catalog-best h2:not(.catalog-label) {font-size:clamp(1.45rem,3vw,2rem)}
+#phase-library-hifi .pe-catalog .catalog-best a.pe-cta {display:inline-flex;background:var(--pe-cobalt);color:white;padding:.7rem 1rem;margin-top:.8rem;font-size:.9rem}
+#phase-library-hifi #catalog-back {display:inline-block;margin:0 0 1rem}
+#phase-library-hifi #compare .matrix-layout {grid-template-columns:1fr}
+#phase-library-hifi #pe-plot {height:auto;aspect-ratio:auto;min-height:13rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,1fr);background:white;overflow:visible}
+#phase-library-hifi #pe-plot::before,#phase-library-hifi #pe-plot::after {display:none}
+#phase-library-hifi .plot-cell {display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:.25rem;padding:.65rem;min-width:0}
+#phase-library-hifi .plot-cell:nth-child(-n+2) {border-bottom:1px solid var(--pe-line)}
+#phase-library-hifi .plot-cell:nth-child(odd) {border-right:1px solid var(--pe-line)}
+#phase-library-hifi .plot-point {display:flex;gap:.55rem;align-items:center;min-height:42px;color:var(--pe-ink);background:none;border:0;padding:.3rem .5rem;font-size:.96rem;line-height:1.35;text-align:left}
+#phase-library-hifi .plot-point::before {content:'';width:.65rem;height:.65rem;border-radius:50%;border:2px solid #78909b;flex:none}
+#phase-library-hifi .plot-point[aria-pressed="true"] {background:var(--pe-ice);border-radius:.35rem;color:var(--pe-blue);font-weight:700}
+#phase-library-hifi .plot-point[aria-pressed="true"]::before {background:var(--pe-blue);border-color:var(--pe-blue)}
+#phase-library-hifi .huddle-options {display:block}
+#phase-library-hifi .guide-choice {background:transparent;border:0;border-bottom:1px solid var(--pe-line);border-radius:0;margin:0;padding:.25rem 0}
+#phase-library-hifi .guide-choice summary {cursor:pointer;padding:.65rem 0;color:var(--pe-blue)}
+#phase-library-hifi .guide-choice summary span {margin-left:.65rem;color:var(--pe-muted);font-weight:500}
+#phase-library-hifi .guide-choice[open] {padding-bottom:1rem}
+#phase-library-hifi .checkout-sample {margin:1.1rem 0}
+#phase-library-hifi .checkout-sample :is(button,[role=status]) {margin:.7rem .65rem 0 0}
+#phase-library-hifi .blank-card {position:relative;background:#f6f8f4;border:1px solid #cbd5cb;border-radius:.75rem;padding:clamp(1rem,3vw,2rem)}
+#phase-library-hifi .blank-card h2 {font-family:Georgia,serif;font-weight:normal;font-size:2rem;margin:0}
+#phase-library-hifi .blank-card .blank-field {border-bottom:1px solid #b2c1b6;padding:1rem 0 1.35rem;margin:0;color:var(--pe-ink)}
+#phase-library-hifi #print-blank-card {display:none}
+#phase-library-hifi .checkout-sample textarea {width:100%;min-height:9rem}
+@media(max-width:680px){
+ #phase-library-hifi .pe-filter {grid-template-columns:1fr}
+ #phase-library-hifi .pe-filter :is(label,input,select) {grid-row:auto;margin:0}
+}
+}
+@media print {
+ body:has(>#print-blank-card)>:not(#print-blank-card){display:none!important}
+ body>#print-blank-card{display:block!important;width:100%;max-width:44rem;background:white;color:black;border:1px solid #777;padding:2rem}
+ #print-blank-card .blank-field {margin:0;padding:1.4rem 0 2rem;border-bottom:1px solid #999}
+}
+@media screen {
+#phase-library-hifi #care-journey h1 {font-size:clamp(2rem,4vw,2.85rem)}
+#phase-library-hifi #care-journey .intro {margin:.4rem 0 1rem}
+#phase-library-hifi .pe-journey-rail {overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#afc0c5 transparent;background:transparent;border:0;padding:0;display:block}
+#phase-library-hifi :is(.pe-step-picker,.lane-mobile-label) {display:none}
+#phase-library-hifi #journey-steps {display:flex;list-style:none;margin:0;padding:.4rem 0 .6rem}
+#phase-library-hifi #journey-steps li {position:relative;flex:1 0 0;min-width:105px;margin:0;text-align:center}
+#phase-library-hifi #journey-steps li:not(:last-child)::before {content:'';position:absolute;left:50%;top:17px;width:100%;height:2px;background:#a5b7bb}
+#phase-library-hifi #journey-steps li:not(:last-child)::after {content:'';position:absolute;left:100%;top:14px;width:7px;height:7px;border:solid #81999d;border-width:1.5px 1.5px 0 0;transform:translateX(-50%) rotate(45deg);pointer-events:none}
+#phase-library-hifi #journey-steps a {position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:.5rem;width:100%;padding:0 .25rem .3rem;color:var(--pe-muted);text-decoration:none}
+#phase-library-hifi #journey-steps a:hover .label {text-decoration:underline}
+#phase-library-hifi #journey-steps .node {display:grid;place-items:center;padding:0;line-height:1;width:36px;height:36px;border-radius:50%;border:1.5px solid #9aafb5;background:var(--pe-base);font-weight:650}
+#phase-library-hifi #journey-steps .label {font-size:.88rem;line-height:1.3;text-transform:none;letter-spacing:0;color:inherit;max-width:16ch}
+#phase-library-hifi #journey-steps [aria-current] {font-weight:700;color:var(--pe-blue)}
+#phase-library-hifi #journey-steps [aria-current] .node {background:var(--pe-blue);border-color:var(--pe-blue);color:white;box-shadow:0 0 0 3px var(--pe-base),0 0 0 4px #b9c9d9}
+#phase-library-hifi #journey-detail {margin:1rem 0;border:1px solid var(--pe-line);border-radius:.85rem;overflow:hidden;background:white}
+#phase-library-hifi #care-journey .panelhead {padding:1rem 1.4rem;background:#eff4f3;display:flex;align-items:center;gap:.8rem;border-bottom:1px solid var(--pe-line)}
+#phase-library-hifi #care-journey .steptext {color:var(--pe-blue);font-weight:650;white-space:nowrap;font-size:.86rem}
+#phase-library-hifi #care-journey .sides {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-areas:"patient-summary clinic-summary" "patient-barriers clinic-barriers";
+}
+#phase-library-hifi .lane-patient-summary {grid-area:patient-summary}
+#phase-library-hifi .lane-clinic-summary {grid-area:clinic-summary}
+#phase-library-hifi .lane-patient-barriers {grid-area:patient-barriers}
+#phase-library-hifi .lane-clinic-barriers {grid-area:clinic-barriers}
+#phase-library-hifi #care-journey .lane {
+  display:block;
+  padding:clamp(.9rem,2.3vw,1.8rem);
+  min-width:0;
+}
+#phase-library-hifi #care-journey :is(.lane-patient-summary,.lane-clinic-summary) {padding-bottom:0}
+#phase-library-hifi #care-journey :is(.lane-patient-barriers,.lane-clinic-barriers) {padding-top:0}
+#phase-library-hifi #care-journey .lane.provider {border-inline-start:1px solid var(--pe-line)}
+#phase-library-hifi #care-journey h3 {font-size:clamp(1.25rem,2.2vw,1.6rem);color:#326761}
+#phase-library-hifi #care-journey .provider h3 {color:var(--pe-blue)}
+#phase-library-hifi #journey-voice {margin:.8rem 0 0;padding:0;background:transparent;border:0;color:var(--pe-ink);font:clamp(1.2rem,2vw,1.65rem)/1.32 Georgia,serif}
+#phase-library-hifi #care-journey .teamAction {margin-top:.8rem}
+#phase-library-hifi .pe-priority-guide a {display:inline-block;margin-top:.55rem;padding:.3rem 0;font-weight:650}
+#phase-library-hifi #care-journey h4 {margin:1.25rem 0 .25rem;font-size:1rem}
+#phase-library-hifi #care-journey ul {list-style:none;margin:0;padding:0}
+#phase-library-hifi #care-journey ul li {margin:0;border-bottom:1px solid var(--pe-line)}
+#phase-library-hifi #care-journey ul a {display:flex;align-items:center;min-height:44px;padding:.5rem 0;text-decoration:none;font-size:1rem;line-height:1.35}
+#phase-library-hifi #care-journey ul a:hover {text-decoration:underline}
+#phase-library-hifi #care-journey .lane details {margin:.65rem 0 0;padding:0;background:none;border:0}
+#phase-library-hifi #care-journey summary {padding:.5rem 0;color:var(--pe-blue);cursor:pointer;font-weight:650}
+#phase-library-hifi #care-journey .lane-link {display:inline-block;margin-top:.65rem}
+}
+@media screen and (min-width:691px) {
+  #phase-library-hifi #comparison-board {grid-template-columns:7rem minmax(0,1fr)}
+  #phase-library-hifi .pe-ylabels {justify-items:start;font-size:.88rem}
+  #phase-library-hifi .pe-ylabels span {writing-mode:horizontal-tb;transform:none;white-space:normal}
+}
+
+@media screen and (max-width:680px) {
+  #phase-library-hifi {
+    --pe-base:#f5f5f7;
+    --pe-ink:#1d1d1f;
+    --pe-muted:#515159;
+    --pe-blue:#164f8c;
+    --pe-cobalt:#164f8c;
+    --pe-line:#d7d7de;
+    --pe-ice:#edf3fb;
+    --display-font:system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+    line-height:1.5;
+  }
+  #phase-library-hifi .pe-header {
+    display:grid;grid-template-columns:minmax(0,1fr);gap:0;
+    padding:0 max(1rem,env(safe-area-inset-left));
+  }
+  #phase-library-hifi .pe-brand {min-height:44px;gap:.55rem}
+  #phase-library-hifi .pe-nav {
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.125rem;
+    margin:0;padding:0;background:transparent;border:0;
+  }
+  #phase-library-hifi .pe-nav a {
+    display:grid;place-items:center;min-height:44px;
+    padding:.35rem .1rem;font-size:.875rem;text-decoration:none;color:var(--pe-ink);
+  }
+  #phase-library-hifi .pe-nav a[aria-current] {color:var(--pe-blue)}
+  #phase-library-hifi .pe-main {padding:1.5rem clamp(1rem,4vw,1.5rem) 2rem}
+  #phase-library-hifi :is(h1,h2,h3)[tabindex="-1"]:focus {outline:none}
+  #phase-library-hifi #scope-overview .pe-hero {
+    grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "search" "photo";gap:1rem;
+  }
+  #phase-library-hifi #scope-overview .pe-hero h1 {
+    font-size:clamp(2.15rem,8.6vw,3.125rem);letter-spacing:-.05em;line-height:1.08;
+  }
+  #phase-library-hifi .pe-hero-content p {margin-top:.65rem}
+  #phase-library-hifi #pe-home-search {margin:0;border:1px solid var(--pe-line);border-radius:.9rem}
+  #phase-library-hifi :is(input[type="search"],select) {min-height:44px;font-size:1rem}
+  #phase-library-hifi .pe-search input {padding-inline:.65rem}
+  #phase-library-hifi .pe-search button {min-height:44px;border-radius:.65rem}
+  #phase-library-hifi .pe-hero-photo {
+    min-height:0;aspect-ratio:2.45;border-radius:1rem;
+  }
+  #phase-library-hifi .home-routes {
+    display:grid;gap:.5rem;margin-top:.85rem;
+  }
+  #phase-library-hifi .home-routes a {
+    gap:.2rem;padding:.75rem .95rem;border:1px solid var(--pe-line);
+    border-radius:1rem;background:var(--pe-surface);
+  }
+  #phase-library-hifi .home-routes strong {font-size:1.0625rem;letter-spacing:-.015em}
+  #phase-library-hifi .home-routes span {font-size:.9375rem;line-height:1.4}
+  #phase-library-hifi #scope-overview > .pe-home-footer {gap:0 1rem;margin-top:.5rem}
+  #phase-library-hifi :is(.pe-text,.pe-back,.pe-cta,.pe-detail-nav a,.pe-entry-options button,.pe-all-steps button) {min-height:44px}
+  #phase-library-hifi :is(.pe-page-intro > p:not(.pe-kicker),#care-journey .intro) {font-size:1rem}
+  #phase-library-hifi .pe-journey-rail {display:none}
+  #phase-library-hifi .pe-step-picker {display:grid;gap:.3rem;margin-top:1rem}
+  #phase-library-hifi :is(.pe-step-picker label,.pe-filter label) {font-size:.875rem;font-weight:650}
+  #phase-library-hifi #journey-step-select {width:100%;padding-inline:.8rem 2rem;color:var(--pe-blue);font-weight:650}
+  #phase-library-hifi #journey-detail {margin:.75rem 0 1rem;border-radius:1rem}
+  #phase-library-hifi .lane-desktop-label {display:none}
+  #phase-library-hifi #care-journey .panelhead {
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+    overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0;
+  }
+  #phase-library-hifi .lane-mobile-label {display:inline}
+  #phase-library-hifi #care-journey .sides {
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"patient-summary" "clinic-summary" "patient-barriers" "clinic-barriers";
+  }
+  #phase-library-hifi #care-journey .sides .lane {
+    padding:.85rem 1rem;border:0;
+  }
+  #phase-library-hifi #care-journey .sides .lane + .lane {border-top:1px solid var(--pe-line)}
+  #phase-library-hifi #care-journey .lane-patient-summary {background:#f4f8f5}
+  #phase-library-hifi #care-journey .lane-clinic-summary {background:var(--pe-ice)}
+  #phase-library-hifi #care-journey :is(h3,h4) {font-size:1.0625rem}
+  #phase-library-hifi #care-journey .lane > h4 {margin:0 0 .2rem}
+  #phase-library-hifi #care-journey .teamAction {margin-top:.35rem}
+  #phase-library-hifi #journey-voice {margin-top:.35rem;font-size:1.2rem}
+  #phase-library-hifi #care-journey summary {padding:.7rem 0}
+  #phase-library-hifi #care-journey .lane-link,
+  #phase-library-hifi .pe-priority-guide a {display:inline-flex;align-items:center;min-height:44px}
+  #phase-library-hifi .pe-filter {gap:.3rem}
+  #phase-library-hifi .pe-filter label[for="pe-evidence-kind"] {margin-top:.35rem}
+  #phase-library-hifi :is(.pe-catalog,#comparison-list) {
+    border:1px solid var(--pe-line);border-radius:1rem;background:var(--pe-surface);
+  }
+  #phase-library-hifi .pe-catalog article,
+  #phase-library-hifi .pe-catalog .catalog-best {padding:.8rem .95rem}
+  #phase-library-hifi .pe-catalog article:last-child {border-bottom:0}
+  #phase-library-hifi .pe-catalog article h2 a {display:flex;align-items:center;min-height:44px}
+  #phase-library-hifi .pe-catalog .pe-catalog-help {margin:.5rem}
+  #phase-library-hifi #compare > :is(h1,h2) {font-size:2rem}
+  #phase-library-hifi #compare .matrix-controls {gap:.45rem}
+  #phase-library-hifi #compare .matrix-toggle :is(button,a),
+  #phase-library-hifi #compare #comparison-list button {min-height:44px}
+  #phase-library-hifi #compare #comparison-list {overflow:hidden}
+  #phase-library-hifi #compare #comparison-list button:focus-visible {outline-offset:-3px}
+  #phase-library-hifi .guide-choice summary {min-height:44px}
+}
